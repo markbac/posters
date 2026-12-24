@@ -47,12 +47,12 @@ jobs:
       - name: Tag the build, so the posters print its version
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: git tag "${{ steps.version.outputs.tag }}"
-      - name: Install py-doc
-        run: python -m pip install "py-doc @ git+https://github.com/markbac/py-doc"
+      - name: Install techwright
+        run: python -m pip install "techwright @ git+https://github.com/markbac/techwright"
       - name: Build the tool image (diagrams and the Chromium that prints the PDFs)
-        run: py-doc tools build
+        run: techwright tools build
       - name: Every poster and its PDF
-        run: py-doc poster --pdf
+        run: techwright poster --pdf
       - name: Each PDF is one page
         run: |
           fail=0

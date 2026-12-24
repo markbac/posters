@@ -1,6 +1,6 @@
 # Posters
 
-Single-page A1 explainer posters on astronomy, embedded systems, IoT, software engineering and science, written in Markdown and built with [py-doc](https://github.com/markbac/py-doc).
+Single-page A1 explainer posters on astronomy, embedded systems, IoT, software engineering and science, written in Markdown and built with [techwright](https://github.com/markbac/techwright).
 
 ## Get the PDFs
 
@@ -8,13 +8,13 @@ Every merge to `main` publishes a [release](../../releases/latest) with one PDF 
 
 ## Build them yourself
 
-You need py-doc, and Docker for its tool container, which draws the diagrams and prints the PDFs.
+You need techwright, and Docker for its tool container, which draws the diagrams and prints the PDFs.
 
 ```bash
-python -m pip install "py-doc @ git+https://github.com/markbac/py-doc"
-py-doc tools build                 # once: the tool image
-py-doc poster --pdf                # every poster and its PDF, into build/
-py-doc poster lwm2m --watch        # one poster, rebuilt and reloaded on every save
+python -m pip install "techwright @ git+https://github.com/markbac/techwright"
+techwright tools build                # once: the tool image
+techwright poster --pdf               # every poster and its PDF, into build/
+techwright poster lwm2m --watch       # one poster, rebuilt and reloaded on every save
 ```
 
 ## Add a poster
@@ -23,7 +23,7 @@ py-doc poster lwm2m --watch        # one poster, rebuilt and reloaded on every s
 1. Add an entry for it under `posters:` in `py-doc.yml`. CI fails if a poster is missing from it.
 1. Open a pull request. CI builds every poster and checks that each PDF is one page; the PDFs are attached to the run.
 
-The guides in py-doc, *Writing a poster* and *Posters*, list every block. These posters use them where a picture says it better than words: `orbits`, `spectrum`, `logscale`, `hex-dissect`, `memory`, `pinout`, `code-compare`, `equation`, `timeline`, `bowtie` and more.
+The guides in techwright, *Writing a poster* and *Posters*, list every block. These posters use them where a picture says it better than words: `orbits`, `spectrum`, `logscale`, `hex-dissect`, `memory`, `pinout`, `code-compare`, `equation`, `timeline`, `bowtie` and more.
 
 ## Releases
 
